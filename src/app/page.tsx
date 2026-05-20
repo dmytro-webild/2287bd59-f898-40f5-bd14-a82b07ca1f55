@@ -5,12 +5,13 @@ import ReactLenis from "lenis/react";
 import ContactSplitForm from '@/components/sections/contact/ContactSplitForm';
 import FaqSplitText from '@/components/sections/faq/FaqSplitText';
 import FeatureCardEight from '@/components/sections/feature/FeatureCardEight';
-import FooterLogoReveal from '@/components/sections/footer/FooterLogoReveal';
+import FooterCard from '@/components/sections/footer/FooterCard';
 import HeroBillboardRotatedCarousel from '@/components/sections/hero/HeroBillboardRotatedCarousel';
 import MetricCardFourteen from '@/components/sections/metrics/MetricCardFourteen';
 import NavbarLayoutFloatingInline from '@/components/navbar/NavbarLayoutFloatingInline';
 import SplitAbout from '@/components/sections/about/SplitAbout';
 import TestimonialCardTen from '@/components/sections/testimonial/TestimonialCardTen';
+import { Mail, MapPin, Phone, Github, Twitter, Linkedin } from 'lucide-react';
 
 export default function LandingPage() {
   return (
@@ -140,23 +141,28 @@ export default function LandingPage() {
   <div id="contact" data-section="contact">
       <ContactSplitForm
       useInvertedBackground={false}
-      title="Связаться с нами"
-      description="Заполните форму, и мы перезвоним вам в ближайшее время."
+      title="Контакты и обслуживание"
+      description="Мы работаем в Москве, Санкт-Петербурге и по всей России. Свяжитесь с нами для консультации или поддержки."
       inputs={[
         { name: "name", type: "text", placeholder: "Ваше имя", required: true },
         { name: "email", type: "email", placeholder: "Email", required: true }
       ]}
-      textarea={{ name: "message", placeholder: "Ваше сообщение", rows: 4, required: true }}
+      textarea={{ name: "message", placeholder: "Ваш запрос (сервис, регион обслуживания, вопрос)", rows: 4, required: true }}
       imageSrc="http://img.b2bpic.net/free-photo/data-center-it-expert-texting-smartphone-taking-break_482257-124153.jpg"
       imageAlt="tech support contact"
     />
   </div>
 
   <div id="footer" data-section="footer">
-      <FooterLogoReveal
+      <FooterCard
       logoText="Техносервис"
-      leftLink={{ text: "Политика конфиденциальности", href: "#" }}
-      rightLink={{ text: "Все права защищены", href: "#" }}
+      copyrightText="© 2025 Техносервис | IT-решения для бизнеса"
+      socialLinks={[
+        { icon: Mail, href: "mailto:support@technoservice.ru", ariaLabel: "Email" },
+        { icon: MapPin, href: "#", ariaLabel: "Locations" },
+        { icon: Phone, href: "tel:+78000000000", ariaLabel: "Phone" },
+        { icon: Linkedin, href: "#", ariaLabel: "LinkedIn" }
+      ]}
     />
   </div>
       </ReactLenis>
